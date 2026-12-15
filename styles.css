@@ -22,6 +22,19 @@ input[type="email"] {
   box-sizing: border-box;
 }
 
+.postalInput {
+  appearance: none;
+
+  width: 100%;
+  border: 1px solid #333333;
+  margin: 0;
+
+  font-family: inherit;
+  font-size: 90%;
+
+  box-sizing: border-box;
+}
+
 /* invalid fields */
 input:invalid {
   border-color: #990000;
@@ -33,7 +46,7 @@ input:focus:invalid {
 }
 
 /* error message styles */
-.error {
+.error , .errorPostal{
   width: 100%;
   padding: 0;
 
@@ -47,4 +60,8 @@ input:focus:invalid {
 
 .error.active {
   padding: 0.3em;
+}
+
+input[data-validity= "no"]:focus {
+  outline: none;
 }

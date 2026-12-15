@@ -20,6 +20,11 @@ form.addEventListener("submit", (event) => {
     // prevent form submission
     event.preventDefault();
   }
+
+  if (postalCodeField.dataset.validity === "no"){
+    event.preventDefault();
+  }
+
 });
 
 function showError() {
@@ -39,6 +44,7 @@ function showError() {
 
 const countrySelect = document.getElementById("country");
 const postalCodeField = document.getElementById("postal-code");
+const postalError = document.querySelector(".errorPostal");
 
 function checkPostalCode() {
   // For each country, defines the pattern that the postal code has to follow
@@ -71,11 +77,17 @@ function checkPostalCode() {
   // Check it!
   if (constraint.test(postalCodeField.value)) {
     // The postal code follows the constraint, we use the ConstraintAPI to tell it
-    postalCodeField.setCustomValidity("");
+    // postalCodeField.setCustomValidity("");
+    postalCodeField.dataset.validity = "yes";
+    postalCodeField.setAttribute("style", "border-color: black; background-color: none");
   } else {
     // The postal code doesn't follow the constraint, we use the ConstraintAPI to
     // give a message about the format required for this country
-    postalCodeField.setCustomValidity(constraints[country][1]);
+    // postalCodeField.setCustomValidity(constraints[country][1]);
+    postalCodeField.dataset.validity = "no";
+    postalError.textContent = `${constraints[country][1]}`;
+    postalError.setAttribute("style", "padding: 0.3em;");
+    postalCodeField.setAttribute("style", "border-color: #990000; background-color: #ffdddd;");
   }
 }
 

@@ -18,8 +18,8 @@
 
     <p>
         <label for="postal-code">Postal Code: </label>
-        <input type="text" id="postal-code" required/>
-        <!-- <span class="error" aria-live="polite"></span> -->
+        <input class="postalInput" type="text" id="postal-code" data-validity = "no" required/>
+        <span class="errorPostal" aria-live="polite"></span>
         <label for="country">Country: </label>
         <select id="country">
             <option value="ch">Switzerland</option>
