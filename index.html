@@ -17,9 +17,6 @@
     </p>
 
     <p>
-        <label for="postal-code">Postal Code: </label>
-        <input class="postalInput" type="text" id="postal-code" data-validity = "no" required/>
-        <span class="errorPostal" aria-live="polite"></span>
         <label for="country">Country: </label>
         <select id="country">
             <option value="ch">Switzerland</option>
@@ -27,6 +24,9 @@
             <option value="de">Germany</option>
             <option value="nl">The Netherlands</option>
         </select>
+        <label for="postal-code">Postal Code: </label>
+        <input class="postalInput" type="text" id="postal-code" data-validity = "no" required/>
+        <span class="errorPostal" aria-live="polite"></span>
     </p>
     <button>Submit</button>
     </form>

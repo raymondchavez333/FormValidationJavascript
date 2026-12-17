@@ -70,3 +70,7 @@ input:focus:invalid {
 input[data-validity= "no"]:focus {
   outline: none;
 }
+
+#country {
+  margin-bottom: 10px;
+}
