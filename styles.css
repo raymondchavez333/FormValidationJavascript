@@ -36,9 +36,14 @@ input[type="email"] {
 }
 
 /* invalid fields */
-input:invalid {
+input:user-invalid {
   border-color: #990000;
   background-color: #ffdddd;
+}
+
+input:user-valid {
+  border: 2px solid green;
+  /* background-color: #ffdddd; */
 }
 
 input:focus:invalid {

@@ -79,7 +79,10 @@ function checkPostalCode() {
     // The postal code follows the constraint, we use the ConstraintAPI to tell it
     // postalCodeField.setCustomValidity("");
     postalCodeField.dataset.validity = "yes";
-    postalCodeField.setAttribute("style", "border-color: black; background-color: none");
+    postalCodeField.setAttribute("style", "border: 2px solid green; background-color: none");
+    postalError.textContent = "";
+    postalError.className = "errorPostal";
+    postalError.setAttribute("style", "padding: 0;");
   } else {
     // The postal code doesn't follow the constraint, we use the ConstraintAPI to
     // give a message about the format required for this country
