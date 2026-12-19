@@ -72,7 +72,7 @@ function checkPostalCode() {
 
   // Build the constraint checker
   const constraint = new RegExp(constraints[country][0], "");
-  console.log(constraint);
+  // console.log(constraint);
 
   // Check it!
   if (constraint.test(postalCodeField.value)) {
@@ -96,3 +96,44 @@ function checkPostalCode() {
 
 countrySelect.addEventListener("change", checkPostalCode);
 postalCodeField.addEventListener("input", checkPostalCode);
+
+const passwordField = document.getElementById("password");
+const passwordError = document.querySelector(".passwordError");
+let validatedPassword;
+
+function checkPassword()
+{
+    const re = /^(?=.*\d)(?=.*[!@#$%^&*])(?=.*[a-z])(?=.*[A-Z]).{8,}$/;
+    // return re.test(passwordField.value);
+
+    if(re.test(passwordField.value)){
+      console.log("Password valid!");
+      passwordField.dataset.validity = "yes";
+      passwordField.setAttribute("style", "border: 2px solid green; background-color: none");
+      passwordError.textContent = "";
+      passwordError.className = "passwordError";
+      passwordError.setAttribute("style", "padding: 0;");
+      validatedPassword = passwordField.value;
+
+    }else{
+      passwordField.dataset.validity = "no";
+      passwordError.textContent = "Please enter 8 minumim password combination of upper and lowercase characters, a symbol and a number.";
+      passwordError.setAttribute("style", "padding: 0.3em;");
+      passwordField.setAttribute("style", "border-color: #990000; background-color: #ffdddd;");
+    }
+}
+
+passwordField.addEventListener("input", checkPassword);
+
+const recheckPass = document.getElementById("checkPass");
+const checkError = document.querySelector(".errorCheck");
+
+function recheckPassword()
+{
+  if(recheckPass.value === validatedPassword){
+    console.log("Password Match!");
+  }
+}
+
+recheckPass.addEventListener("input", recheckPassword);
+

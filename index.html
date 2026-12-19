@@ -17,17 +17,34 @@
     </p>
 
     <p>
-        <label for="country">Country: </label>
+        <label for="country">Country *: </label>
         <select id="country">
             <option value="ch">Switzerland</option>
             <option value="fr">France</option>
             <option value="de">Germany</option>
             <option value="nl">The Netherlands</option>
         </select>
-        <label for="postal-code">Postal Code: </label>
-        <input class="postalInput" type="text" id="postal-code" data-validity = "no" required/>
+        <label for="postal-code">Postal Code *: </label>
+        <input class="postalInput" type="text" id="postal-code" name="postal-code" data-validity = "no" required/>
         <span class="errorPostal" aria-live="polite"></span>
     </p>
+
+    <p>
+        <label for="password">
+            <span>Please enter a password *:</span>
+            <input class="passInput" type="password" id="password" name="password" data-validity= "no" required minlength="8" />
+            <span class="passwordError" aria-live="polite"></span>
+        </label>
+    </p>
+
+    <p>
+        <label for="checkPass">
+            <span>Please re-enter password *:</span>
+            <input class="checkPassInput" type="password" id="checkPass" name="checkPass" minlength="8" required />
+            <span class="errorCheck" aria-live="polite"></span>
+        </label>
+    </p>
+    
     <button>Submit</button>
     </form>
     <script src="script.js"></script>
