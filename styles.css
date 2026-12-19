@@ -77,7 +77,7 @@ input:focus:invalid {
 }
 
 /* error message styles */
-.error , .errorPostal, .passwordError{
+.error , .errorPostal, .passwordError, .errorCheck{
   width: 100%;
   padding: 0;
 

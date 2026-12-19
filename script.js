@@ -25,6 +25,14 @@ form.addEventListener("submit", (event) => {
     event.preventDefault();
   }
 
+  if (passwordField.dataset.validity === "no"){
+    event.preventDefault();
+  }
+
+  if (recheckPass.dataset.validity === "no"){
+    event.preventDefault();
+  }
+
 });
 
 function showError() {
@@ -132,6 +140,16 @@ function recheckPassword()
 {
   if(recheckPass.value === validatedPassword){
     console.log("Password Match!");
+    recheckPass.dataset.validity = "yes";
+    recheckPass.setAttribute("style", "border: 2px solid green; background-color: none");
+    checkError.textContent = "";
+    checkError.className = "errorCheck";
+    checkError.setAttribute("style", "padding: 0;");
+  }else{
+    recheckPass.dataset.validity = "no";
+    checkError.textContent = "Password did not match!";
+    checkError.setAttribute("style", "padding: 0.3em;");
+    recheckPass.setAttribute("style", "border-color: #990000; background-color: #ffdddd;");
   }
 }
 
